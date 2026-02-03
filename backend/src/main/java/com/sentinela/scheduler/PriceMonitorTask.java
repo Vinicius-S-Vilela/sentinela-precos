@@ -37,7 +37,7 @@ public class PriceMonitorTask {
 
     // Roda a cada 30 segundos (30000ms) em DEV
     // 1800000 (30 min) em PROD
-    @Scheduled(fixedRate = 30000)
+    @Scheduled(fixedRate = 1800000)
     @Transactional
     public void runPriceCheck() {
         System.out.println("⏰ [SENTINELA] Iniciando rodada de verificação de preços...");
@@ -97,8 +97,9 @@ public class PriceMonitorTask {
 
         notificationService.sendAlert(alert.getTelegramChatId(), msg.toString());
         
-        // (Opcional) Pausar para não spamar
-        // alert.setStatus(AlertStatus.PAUSED);
-        // alertRepository.save(alert);
-    }
+     // NOVO: Pausa o alerta automaticamente após o sucesso para não repetir
+        System.out.println("⏸️ Pausando alerta para evitar spam.");
+        alert.setStatus(AlertStatus.PAUSED); 
+		alertRepository.save(alert);
+	}
 }
