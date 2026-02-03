@@ -10,47 +10,38 @@ import org.telegram.telegrambots.meta.exceptions.TelegramApiException;
 @Service
 public class NotificationService extends TelegramLongPollingBot {
 
-    @Value("${telegram.bot.username}")
-    private String botUsername;
+	private final String botUsername;
 
-    @Value("${telegram.bot.token}")
-    private String botToken;
+	public NotificationService(@Value("${telegram.bot.token}") String botToken,
+			@Value("${telegram.bot.username}") String botUsername) {
+		super(botToken);
+		this.botUsername = botUsername;
+	}
 
-    // Métodos Obrigatórios - Bot
+	@Override
+	public String getBotUsername() {
+		return botUsername;
+	}
 
-    @Override
-    public String getBotUsername() {
-        return botUsername;
-    }
+	@Override
+	public void onUpdateReceived(Update update) {
+		if (update.hasMessage() && update.getMessage().hasText()) {
+			System.out.println("Mensagem recebida: " + update.getMessage().getText());
+			System.out.println("Chat ID do Usuário: " + update.getMessage().getChatId());
+		}
+	}
 
-    @Override
-    public String getBotToken() {
-        return botToken;
-    }
+	public void sendAlert(Long chatId, String messageText) {
+		SendMessage message = new SendMessage();
+		message.setChatId(chatId.toString());
+		message.setText(messageText);
+		message.setParseMode("Markdown");
 
-    // Método para receber mensagens (quando o usuário fala com o bot)
-    @Override
-    public void onUpdateReceived(Update update) {
-        if (update.hasMessage() && update.getMessage().hasText()) {
-            System.out.println("Mensagem recebida: " + update.getMessage().getText());
-            // Pegar o ChatID do usuário automaticamente no futuro
-            System.out.println("Chat ID do Usuário: " + update.getMessage().getChatId());
-        }
-    }
-
-    // Método de Envio
-
-    public void sendAlert(Long chatId, String messageText) {
-        SendMessage message = new SendMessage();
-        message.setChatId(chatId.toString());
-        message.setText(messageText);
-        message.setParseMode("Markdown");
-
-        try {
-            execute(message);
-            System.out.println("✅ Mensagem enviada para: " + chatId);
-        } catch (TelegramApiException e) {
-            System.err.println("❌ Erro ao enviar Telegram: " + e.getMessage());
-        }
-    }
+		try {
+			execute(message);
+			System.out.println("✅ Mensagem enviada para: " + chatId);
+		} catch (TelegramApiException e) {
+			System.err.println("❌ Erro ao enviar Telegram: " + e.getMessage());
+		}
+	}
 }
