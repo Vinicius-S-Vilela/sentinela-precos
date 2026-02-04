@@ -1,1 +1,28 @@
-/* You can add global styles to this file, and also import other style files */
+/* 1. Importando o Tailwind */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* 2. Importando Tema do PrimeNG e Ícones */
+@import "primeng/resources/themes/aura-light-green/theme.css";
+@import "primeng/resources/primeng.css";
+@import "primeicons/primeicons.css";
+
+/* 3. Fonte Moderna (Google Fonts - Inter) */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+/* 4. Ajustes Globais */
+html, body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--surface-ground);
+    color: var(--text-color);
+    -webkit-font-smoothing: antialiased;
+}
+/* 5. Tema Escuro */
+.dark body {
+    background-color: #0f172a; /* Slate 900 */
+    color: #ffffff;
+}
