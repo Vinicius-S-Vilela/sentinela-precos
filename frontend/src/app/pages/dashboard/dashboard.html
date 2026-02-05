@@ -83,8 +83,8 @@
         </span>
     </div>
 
-    <p-table #dt [value]="products" [globalFilterFields]="['name', 'status']" [tableStyle]="{ 'min-width': '60rem' }"
-        styleClass="p-datatable-sm">
+    <p-table #dt [value]="products" [globalFilterFields]="['productName', 'status']"
+        [tableStyle]="{ 'min-width': '60rem' }" styleClass="p-datatable-sm">
 
         <ng-template pTemplate="header">
             <tr
@@ -103,13 +103,17 @@
                 <td class="p-4 pl-6">
                     <div
                         class="w-16 h-16 rounded-lg border border-slate-200 dark:border-slate-600 bg-white p-2 flex items-center justify-center">
-                        <img [src]="product.image" [alt]="product.name" class="max-w-full max-h-full object-contain" />
+                        <img [src]="product.imageUrl || 'https://placehold.co/100?text=Sem+Foto'"
+                            [alt]="product.productName" class="max-w-full max-h-full object-contain" />
                     </div>
                 </td>
 
                 <td class="p-4">
-                    <div class="font-semibold text-slate-800 dark:text-white mb-1 line-clamp-2">{{ product.name }}</div>
-                    <a [href]="product.url" target="_blank"
+                    <div class="font-semibold text-slate-800 dark:text-white mb-1 line-clamp-2"
+                        [title]="product.productName">
+                        {{ product.productName }}
+                    </div>
+                    <a [href]="product.productUrl" target="_blank"
                         class="text-xs text-blue-500 hover:text-blue-600 hover:underline flex items-center gap-1">
                         Ver na loja <i class="pi pi-external-link text-[10px]"></i>
                     </a>
@@ -117,9 +121,10 @@
 
                 <td class="p-4">
                     <div class="flex flex-col">
-                        <span class="text-emerald-600 dark:text-emerald-400 font-bold text-base">R$ {{ product.price
-                            }}</span>
-                        <span class="text-xs text-slate-400">Meta: R$ {{ product.targetPrice }}</span>
+                        <span class="text-emerald-600 dark:text-emerald-400 font-bold text-base">
+                            R$ {{ product.currentPrice | number:'1.2-2' }}
+                        </span>
+                        <span class="text-xs text-slate-400">Meta: R$ {{ product.targetPrice | number:'1.2-2' }}</span>
                     </div>
                 </td>
 
@@ -130,15 +135,16 @@
 
                 <td class="p-4 text-right pr-6">
                     <div class="flex justify-end gap-2">
-                        <button
-                            class="w-8 h-8 rounded-full flex items-center justify-center text-slate-400 hover:text-blue-600 hover:bg-blue-50 dark:hover:bg-blue-900/20 transition-all"
-                            title="Editar">
-                            <i class="pi pi-pencil"></i>
-                        </button>
-                        <button
+                        <button (click)="deleteProduct(product)"
                             class="w-8 h-8 rounded-full flex items-center justify-center text-slate-400 hover:text-red-600 hover:bg-red-50 dark:hover:bg-red-900/20 transition-all"
-                            title="Excluir">
-                            <i class="pi pi-trash"></i>
+                            title="Excluir Monitoramento">
+
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+                                stroke="currentColor" class="w-5 h-5">
+                                <path stroke-linecap="round" stroke-linejoin="round"
+                                    d="m14.74 9-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 0 1-2.244 2.077H8.084a2.25 2.25 0 0 1-2.244-2.077L4.772 5.79m14.456-1.22L19.42 15.3m-14.648.16L3.92 5.79m15.346-1.066a26.095 26.095 0 0 1-5.86-1.264M3.92 5.79c-.342.052-.682.107-1.022.166m7.618-3.79c.638-.246 1.346-.43 2.067-.533m-10 10.53L1.5 5.79" />
+                            </svg>
+
                         </button>
                     </div>
                 </td>
@@ -146,33 +152,24 @@
         </ng-template>
     </p-table>
 </div>
-<p-dialog 
-    header="Novo Monitoramento" 
-    [(visible)]="displayDialog" 
-    [modal]="true" 
-    [style]="{width: '100%', maxWidth: '500px'}" 
-    [draggable]="false" 
-    [resizable]="false"
-    styleClass="p-fluid"
-    contentStyleClass="bg-white dark:bg-slate-900" 
+<p-dialog header="Novo Monitoramento" [(visible)]="displayDialog" [modal]="true"
+    [style]="{width: '100%', maxWidth: '500px'}" [draggable]="false" [resizable]="false" styleClass="p-fluid"
+    contentStyleClass="bg-white dark:bg-slate-900"
     headerStyleClass="bg-white dark:bg-slate-900 border-b border-slate-100 dark:border-slate-700 text-slate-800 dark:text-white"
     footerStyleClass="bg-white dark:bg-slate-900 border-t border-slate-100 dark:border-slate-700 rounded-b-lg"
     [maskStyle]="{'background-color': 'rgba(0, 0, 0, 0.7)'}">
 
     <div class="flex flex-col gap-6 pt-4">
-        
+
         <div class="flex flex-col gap-2">
             <label class="text-sm font-semibold text-slate-700 dark:text-slate-300">
                 Link do Produto
             </label>
             <div class="relative">
                 <i class="pi pi-link absolute left-3 top-3 text-slate-400"></i>
-                <input 
-                    pInputText 
-                    [(ngModel)]="newProduct.url" 
-                    placeholder="Cole a URL da Amazon, Mercado Livre..." 
-                    class="w-full pl-10 pr-4 py-3 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-600 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none transition-all" 
-                />
+                <input pInputText [(ngModel)]="newProduct.productUrl"
+                    placeholder="Cole a URL da Amazon, Mercado Livre..."
+                    class="w-full pl-10 pr-4 py-3 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-600 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none transition-all" />
             </div>
             <small class="text-slate-500 text-xs">
                 Nós buscaremos o nome e a foto automaticamente.
@@ -185,13 +182,8 @@
             </label>
             <div class="relative">
                 <span class="absolute left-3 top-3 text-slate-400 font-semibold">R$</span>
-                <input 
-                    pInputText 
-                    type="number" 
-                    [(ngModel)]="newProduct.targetPrice" 
-                    placeholder="0,00" 
-                    class="w-full pl-10 pr-4 py-3 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-600 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none transition-all font-bold text-slate-800 dark:text-white" 
-                />
+                <input pInputText type="number" [(ngModel)]="newProduct.targetPrice" placeholder="0,00"
+                    class="w-full pl-10 pr-4 py-3 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-600 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none transition-all font-bold text-slate-800 dark:text-white" />
             </div>
             <small class="text-slate-500 text-xs">
                 Te avisaremos quando chegar neste valor.
@@ -201,13 +193,11 @@
 
     <ng-template pTemplate="footer">
         <div class="flex justify-end gap-2 pt-2">
-            <button 
-                (click)="displayDialog=false" 
+            <button (click)="displayDialog=false"
                 class="px-5 py-2.5 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg transition-colors font-medium text-sm">
                 Cancelar
             </button>
-            <button 
-                (click)="saveProduct()" 
+            <button (click)="saveProduct()"
                 class="px-5 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg transition-colors font-medium text-sm shadow-lg shadow-emerald-500/20 flex items-center">
                 <i class="pi pi-check mr-2"></i> Iniciar Monitoramento
             </button>

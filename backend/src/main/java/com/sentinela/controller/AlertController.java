@@ -4,6 +4,8 @@ import java.util.List;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.CrossOrigin;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -19,6 +21,7 @@ import jakarta.validation.Valid;
 
 @RestController
 @RequestMapping("/alerts")
+@CrossOrigin(origins = "*")
 public class AlertController {
 
     private final AlertService alertService;
@@ -38,5 +41,11 @@ public class AlertController {
     public ResponseEntity<List<AlertResponseDTO>> getMyAlerts(@PathVariable Long chatId) {
         List<AlertResponseDTO> list = alertService.getMyAlerts(chatId);
         return ResponseEntity.ok(list);
+    }
+    
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> delete(@PathVariable Long id) {
+        alertService.deleteAlert(id);
+        return ResponseEntity.noContent().build(); // HTTP 204 No Content
     }
 }

@@ -37,7 +37,7 @@ public class PriceMonitorTask {
 
     // Roda a cada 30 segundos (30000ms) em DEV
     // 1800000 (30 min) em PROD
-    @Scheduled(fixedRate = 1800000)
+    @Scheduled(fixedRate = 30000)
     @Transactional
     public void runPriceCheck() {
         System.out.println("⏰ [SENTINELA] Iniciando rodada de verificação de preços...");

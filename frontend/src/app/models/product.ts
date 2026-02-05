@@ -1,9 +1,11 @@
 export interface Product {
-    id?: string;
-    name: string;
-    image: string;
-    price: number;
+    id?: number;
+    productName?: string;
+    productUrl: string;
+    imageUrl?: string;
+    currentPrice?: number;
     targetPrice: number;
-    status: 'ACTIVE' | 'PAUSED' | 'NOTIFIED'; // Enum simplificado
-    url: string;
+    telegramChatId?: number;
+    status?: 'ACTIVE' | 'PAUSED' | 'FINISHED' | 'ERROR'; // Java: AlertStatus
+    createdAt?: string;
 }

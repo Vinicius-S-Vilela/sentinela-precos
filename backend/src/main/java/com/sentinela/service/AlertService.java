@@ -96,6 +96,15 @@ public class AlertService {
 		List<PriceAlert> alerts = alertRepository.findByTelegramChatId(chatId);
 		return alerts.stream().map(this::convertToDTO).collect(Collectors.toList());
 	}
+	
+	@Transactional
+	public void deleteAlert(Long id) {
+		if (alertRepository.existsById(id)) {
+			alertRepository.deleteById(id);
+		} else {
+			System.out.println("⚠️ Tentativa de excluir alerta inexistente: " + id);
+		}
+	}
 
 	// Métodos Auxiliares
 

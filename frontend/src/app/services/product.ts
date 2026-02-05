@@ -1,4 +1,6 @@
 import { Injectable } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { Observable } from 'rxjs';
 import { Product } from '../models/product';
 
 @Injectable({
@@ -6,38 +8,30 @@ import { Product } from '../models/product';
 })
 export class ProductService {
 
-  constructor() { }
+  // Local: http://localhost:8080
+  // Render: https://sentinela-precos.onrender.com
+  private apiUrl = 'http://localhost:8080/api/alerts';
 
-  // Simula um GET /products
-  getProducts(): Promise<Product[]> {
-    return Promise.resolve([
-        {
-            id: '1',
-            name: 'iPhone 15 Pro Max',
-            image: 'https://m.media-amazon.com/images/I/81Os1SDWpcL._AC_SX679_.jpg',
-            price: 8200.00,
-            targetPrice: 7900.00,
-            status: 'ACTIVE',
-            url: 'https://amazon.com.br/...'
-        },
-        {
-            id: '2',
-            name: 'Monitor Gamer Samsung Odyssey',
-            image: 'https://m.media-amazon.com/images/I/818jj0DF-dL._AC_SX679_.jpg',
-            price: 1299.00,
-            targetPrice: 1100.00,
-            status: 'PAUSED',
-            url: 'https://amazon.com.br/...'
-        },
-        {
-            id: '3',
-            name: 'Cadeira Ergonômica Herman Miller',
-            image: 'https://m.media-amazon.com/images/I/71I3fT8wOLL._AC_SY879_.jpg',
-            price: 9500.00,
-            targetPrice: 5000.00,
-            status: 'NOTIFIED',
-            url: 'https://amazon.com.br/...'
-        }
-    ]);
+  private myChatId = 5906926047;
+  constructor(private http: HttpClient) { }
+
+  // 1. GET: Busca lista do Backend (AlertResponseDTO[])
+  getProducts(): Observable<Product[]> {
+    return this.http.get<Product[]>(`${this.apiUrl}/my/${this.myChatId}`);
+  }
+
+  // 2. POST: Envia o CreateAlertDTO { productUrl, targetPrice, telegramChatId }
+  createProduct(product: Product): Observable<any> {
+    const payload = {
+      productUrl: product.productUrl,
+      targetPrice: product.targetPrice,
+      telegramChatId: product.telegramChatId
+    };
+    return this.http.post(this.apiUrl, payload);
+  }
+
+  // 3.0 DELETE: Deleta um alerta pelo ID
+  deleteProduct(id: number): Observable<void> {
+    return this.http.delete<void>(`${this.apiUrl}/${id}`);
   }
 }
