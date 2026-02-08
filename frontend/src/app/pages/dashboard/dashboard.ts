@@ -7,14 +7,29 @@ import { ButtonModule } from 'primeng/button';
 import { TagModule } from 'primeng/tag';
 import { InputTextModule } from 'primeng/inputtext';
 import { DialogModule } from 'primeng/dialog';
+import { TooltipModule } from 'primeng/tooltip';
+import { SidebarComponent } from '../../layout/sidebar/sidebar'; 
+import { TopbarComponent } from '../../layout/topbar/topbar';
+
 import { ProductService } from '../../services/product';
 import { Product } from '../../models/product';
-import { TooltipModule } from 'primeng/tooltip';
 
 @Component({
   selector: 'app-dashboard',
   standalone: true,
-  imports: [CommonModule, TableModule, ButtonModule, TagModule, InputTextModule, DialogModule, FormsModule, HttpClientModule, TooltipModule],
+  imports: [
+    CommonModule, 
+    TableModule, 
+    ButtonModule, 
+    TagModule, 
+    InputTextModule, 
+    DialogModule, 
+    FormsModule, 
+    HttpClientModule, 
+    TooltipModule,
+    SidebarComponent,
+    TopbarComponent
+  ],
   templateUrl: './dashboard.html',
   styleUrl: './dashboard.css'
 })
@@ -39,11 +54,10 @@ export class DashboardComponent implements OnInit {
     this.loadProducts();
   }
 
-  // Função para buscar os dados reais do Backend
   loadProducts() {
     this.productService.getProducts().subscribe({
       next: (data) => {
-        this.products = data; // Atualiza a tabela com o que veio do banco
+        this.products = data;
       },
       error: (err) => {
         console.error('Erro ao buscar produtos:', err);
@@ -51,7 +65,6 @@ export class DashboardComponent implements OnInit {
     });
   }
 
-  // Abre o modal e reseta o formulário
   showDialog() {
     this.displayDialog = true;
     this.newProduct = {
@@ -62,12 +75,10 @@ export class DashboardComponent implements OnInit {
     };
   }
 
-  // Salva enviando para a API Java
   saveProduct() {
     this.productService.createProduct(this.newProduct).subscribe({
       next: (response) => {
         console.log('Produto salvo com sucesso:', response);
-        
         this.displayDialog = false;
         this.loadProducts();
       },
@@ -84,7 +95,6 @@ export class DashboardComponent implements OnInit {
     if(confirm('Tem certeza que deseja excluir este monitoramento?')) {
         this.productService.deleteProduct(product.id).subscribe({
             next: () => {
-                // Remove da lista visualmente sem precisar recarregar tudo do servidor
                 this.products = this.products.filter(p => p.id !== product.id);
                 console.log('Produto excluído com sucesso');
             },

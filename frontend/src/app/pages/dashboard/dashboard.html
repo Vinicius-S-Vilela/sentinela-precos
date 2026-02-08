@@ -1,207 +1,220 @@
-<div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
-    <div>
-        <h1 class="text-3xl font-bold text-slate-800 dark:text-white tracking-tight">Dashboard</h1>
-        <p class="text-slate-500 dark:text-slate-400 mt-1">Visão geral dos seus monitoramentos e alertas.</p>
-    </div>
-    <div class="flex gap-3">
-        <button
-            class="px-4 py-2 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors flex items-center font-medium text-sm shadow-sm">
-            <i class="pi pi-refresh mr-2"></i> Atualizar
-        </button>
-        <button (click)="showDialog()"
-            class="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg transition-colors flex items-center font-medium text-sm shadow-md shadow-emerald-600/20">
-            <i class="pi pi-plus mr-2"></i> Novo Alerta
-        </button>
-    </div>
-</div>
+<div class="min-h-screen bg-slate-50 dark:bg-slate-900 transition-colors duration-300">
+    
+    <app-sidebar class="fixed left-0 top-0 h-full w-64 z-20"></app-sidebar>
 
-<div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
-    <div
-        class="bg-white dark:bg-slate-800 p-6 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-700 relative overflow-hidden group">
-        <div class="relative z-10">
-            <span class="text-slate-500 dark:text-slate-400 text-xs font-bold uppercase tracking-wider">Alertas
-                Ativos</span>
-            <div class="flex items-end gap-2 mt-2">
-                <h3 class="text-4xl font-bold text-slate-800 dark:text-white">3</h3>
-                <span
-                    class="mb-1 text-emerald-600 dark:text-emerald-400 text-xs font-bold bg-emerald-100 dark:bg-emerald-900/30 px-2 py-1 rounded-full flex items-center">
-                    <i class="pi pi-arrow-up text-[10px] mr-1"></i> 12%
-                </span>
+    <div class="ml-64 flex flex-col min-h-screen">
+        
+        <app-topbar class="sticky top-0 z-10"></app-topbar>
+
+        <main class="p-6 flex-1">
+            
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
+                <div>
+                    <h1 class="text-3xl font-bold text-slate-800 dark:text-white tracking-tight">Dashboard</h1>
+                    <p class="text-slate-500 dark:text-slate-400 mt-1">Visão geral dos seus monitoramentos e alertas.</p>
+                </div>
+                <div class="flex gap-3">
+                    <button
+                        class="px-4 py-2 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors flex items-center font-medium text-sm shadow-sm">
+                        <i class="pi pi-refresh mr-2"></i> Atualizar
+                    </button>
+                    <button (click)="showDialog()"
+                        class="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg transition-colors flex items-center font-medium text-sm shadow-md shadow-emerald-600/20">
+                        <i class="pi pi-plus mr-2"></i> Novo Alerta
+                    </button>
+                </div>
             </div>
-        </div>
-        <div
-            class="absolute -right-6 -bottom-6 w-24 h-24 bg-emerald-50 dark:bg-emerald-500/10 rounded-full flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
-            <i class="pi pi-bolt text-4xl text-emerald-500/30"></i>
-        </div>
-    </div>
 
-    <div
-        class="bg-white dark:bg-slate-800 p-6 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-700 relative overflow-hidden group">
-        <div class="relative z-10">
-            <span class="text-slate-500 dark:text-slate-400 text-xs font-bold uppercase tracking-wider">Menor Preço
-                Hoje</span>
-            <div class="flex items-end gap-2 mt-2">
-                <h3 class="text-4xl font-bold text-slate-800 dark:text-white">12</h3>
-                <span class="mb-1 text-xs text-slate-400 font-medium">produtos</span>
-            </div>
-        </div>
-        <div
-            class="absolute -right-6 -bottom-6 w-24 h-24 bg-blue-50 dark:bg-blue-500/10 rounded-full flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
-            <i class="pi pi-tag text-4xl text-blue-500/30"></i>
-        </div>
-    </div>
-
-    <div
-        class="bg-white dark:bg-slate-800 p-6 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-700 relative overflow-hidden group">
-        <div class="relative z-10">
-            <span class="text-slate-500 dark:text-slate-400 text-xs font-bold uppercase tracking-wider">Notificações
-                Enviadas</span>
-            <div class="flex items-end gap-2 mt-2">
-                <h3 class="text-4xl font-bold text-slate-800 dark:text-white">89</h3>
-                <span class="mb-1 text-xs text-slate-400 font-medium">este mês</span>
-            </div>
-        </div>
-        <div
-            class="absolute -right-6 -bottom-6 w-24 h-24 bg-purple-50 dark:bg-purple-500/10 rounded-full flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
-            <i class="pi pi-bell text-4xl text-purple-500/30"></i>
-        </div>
-    </div>
-</div>
-
-<div
-    class="bg-white dark:bg-slate-800 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-700 overflow-hidden">
-
-    <div
-        class="p-5 border-b border-slate-200 dark:border-slate-700 flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-slate-50/50 dark:bg-slate-800/50">
-        <h3 class="text-lg font-bold text-slate-800 dark:text-white">Monitoramentos Recentes</h3>
-
-        <span class="relative w-full sm:w-72">
-            <i class="pi pi-search absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"></i>
-            <input pInputText type="text" (input)="dt.filterGlobal($any($event.target).value, 'contains')"
-                placeholder="Buscar produto..."
-                class="w-full pl-10 pr-4 py-2 text-sm bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-600 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none transition-all" />
-        </span>
-    </div>
-
-    <p-table #dt [value]="products" [globalFilterFields]="['productName', 'status']"
-        [tableStyle]="{ 'min-width': '60rem' }" styleClass="p-datatable-sm">
-
-        <ng-template pTemplate="header">
-            <tr
-                class="text-left text-xs font-semibold tracking-wide text-slate-500 dark:text-slate-400 uppercase bg-slate-50 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-700">
-                <th class="p-4 pl-6">Produto</th>
-                <th class="p-4">Detalhes</th>
-                <th class="p-4">Preços</th>
-                <th class="p-4">Status</th>
-                <th class="p-4 text-right pr-6">Ações</th>
-            </tr>
-        </ng-template>
-
-        <ng-template pTemplate="body" let-product>
-            <tr
-                class="border-b border-slate-100 dark:border-slate-700/50 hover:bg-slate-50 dark:hover:bg-slate-700/30 transition-colors">
-                <td class="p-4 pl-6">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                <div
+                    class="bg-white dark:bg-slate-800 p-6 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-700 relative overflow-hidden group">
+                    <div class="relative z-10">
+                        <span class="text-slate-500 dark:text-slate-400 text-xs font-bold uppercase tracking-wider">Alertas
+                            Ativos</span>
+                        <div class="flex items-end gap-2 mt-2">
+                            <h3 class="text-4xl font-bold text-slate-800 dark:text-white">3</h3>
+                            <span
+                                class="mb-1 text-emerald-600 dark:text-emerald-400 text-xs font-bold bg-emerald-100 dark:bg-emerald-900/30 px-2 py-1 rounded-full flex items-center">
+                                <i class="pi pi-arrow-up text-[10px] mr-1"></i> 12%
+                            </span>
+                        </div>
+                    </div>
                     <div
-                        class="w-16 h-16 rounded-lg border border-slate-200 dark:border-slate-600 bg-white p-2 flex items-center justify-center">
-                        <img [src]="product.imageUrl || 'https://placehold.co/100?text=Sem+Foto'"
-                            [alt]="product.productName" class="max-w-full max-h-full object-contain" />
+                        class="absolute -right-6 -bottom-6 w-24 h-24 bg-emerald-50 dark:bg-emerald-500/10 rounded-full flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
+                        <i class="pi pi-bolt text-4xl text-emerald-500/30"></i>
                     </div>
-                </td>
+                </div>
 
-                <td class="p-4">
-                    <div class="font-semibold text-slate-800 dark:text-white mb-1 line-clamp-2"
-                        [title]="product.productName">
-                        {{ product.productName }}
+                <div
+                    class="bg-white dark:bg-slate-800 p-6 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-700 relative overflow-hidden group">
+                    <div class="relative z-10">
+                        <span class="text-slate-500 dark:text-slate-400 text-xs font-bold uppercase tracking-wider">Menor Preço
+                            Hoje</span>
+                        <div class="flex items-end gap-2 mt-2">
+                            <h3 class="text-4xl font-bold text-slate-800 dark:text-white">12</h3>
+                            <span class="mb-1 text-xs text-slate-400 font-medium">produtos</span>
+                        </div>
                     </div>
-                    <a [href]="product.productUrl" target="_blank"
-                        class="text-xs text-blue-500 hover:text-blue-600 hover:underline flex items-center gap-1">
-                        Ver na loja <i class="pi pi-external-link text-[10px]"></i>
-                    </a>
-                </td>
-
-                <td class="p-4">
-                    <div class="flex flex-col">
-                        <span class="text-emerald-600 dark:text-emerald-400 font-bold text-base">
-                            R$ {{ product.currentPrice | number:'1.2-2' }}
-                        </span>
-                        <span class="text-xs text-slate-400">Meta: R$ {{ product.targetPrice | number:'1.2-2' }}</span>
+                    <div
+                        class="absolute -right-6 -bottom-6 w-24 h-24 bg-blue-50 dark:bg-blue-500/10 rounded-full flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
+                        <i class="pi pi-tag text-4xl text-blue-500/30"></i>
                     </div>
-                </td>
+                </div>
 
-                <td class="p-4">
-                    <p-tag [value]="product.status" [severity]="getSeverity(product.status)" [rounded]="true"
-                        styleClass="uppercase text-[10px] font-bold"></p-tag>
-                </td>
+                <div
+                    class="bg-white dark:bg-slate-800 p-6 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-700 relative overflow-hidden group">
+                    <div class="relative z-10">
+                        <span class="text-slate-500 dark:text-slate-400 text-xs font-bold uppercase tracking-wider">Notificações
+                            Enviadas</span>
+                        <div class="flex items-end gap-2 mt-2">
+                            <h3 class="text-4xl font-bold text-slate-800 dark:text-white">89</h3>
+                            <span class="mb-1 text-xs text-slate-400 font-medium">este mês</span>
+                        </div>
+                    </div>
+                    <div
+                        class="absolute -right-6 -bottom-6 w-24 h-24 bg-purple-50 dark:bg-purple-500/10 rounded-full flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
+                        <i class="pi pi-bell text-4xl text-purple-500/30"></i>
+                    </div>
+                </div>
+            </div>
 
-                <td class="p-4 text-right pr-6">
-                    <div class="flex justify-end gap-2">
-                        <button (click)="deleteProduct(product)"
-                            class="w-8 h-8 rounded-full flex items-center justify-center text-slate-400 hover:text-red-600 hover:bg-red-50 dark:hover:bg-red-900/20 transition-all"
-                            title="Excluir Monitoramento">
+            <div
+                class="bg-white dark:bg-slate-800 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-700 overflow-hidden">
 
-                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
-                                stroke="currentColor" class="w-5 h-5">
-                                <path stroke-linecap="round" stroke-linejoin="round"
-                                    d="m14.74 9-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 0 1-2.244 2.077H8.084a2.25 2.25 0 0 1-2.244-2.077L4.772 5.79m14.456-1.22L19.42 15.3m-14.648.16L3.92 5.79m15.346-1.066a26.095 26.095 0 0 1-5.86-1.264M3.92 5.79c-.342.052-.682.107-1.022.166m7.618-3.79c.638-.246 1.346-.43 2.067-.533m-10 10.53L1.5 5.79" />
-                            </svg>
+                <div
+                    class="p-5 border-b border-slate-200 dark:border-slate-700 flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-slate-50/50 dark:bg-slate-800/50">
+                    <h3 class="text-lg font-bold text-slate-800 dark:text-white">Monitoramentos Recentes</h3>
 
+                    <span class="relative w-full sm:w-72">
+                        <i class="pi pi-search absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"></i>
+                        <input pInputText type="text" (input)="dt.filterGlobal($any($event.target).value, 'contains')"
+                            placeholder="Buscar produto..."
+                            class="w-full pl-10 pr-4 py-2 text-sm bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-600 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none transition-all" />
+                    </span>
+                </div>
+
+                <p-table #dt [value]="products" [globalFilterFields]="['productName', 'status']"
+                    [tableStyle]="{ 'min-width': '60rem' }" styleClass="p-datatable-sm">
+
+                    <ng-template pTemplate="header">
+                        <tr
+                            class="text-left text-xs font-semibold tracking-wide text-slate-500 dark:text-slate-400 uppercase bg-slate-50 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-700">
+                            <th class="p-4 pl-6">Produto</th>
+                            <th class="p-4">Detalhes</th>
+                            <th class="p-4">Preços</th>
+                            <th class="p-4">Status</th>
+                            <th class="p-4 text-right pr-6">Ações</th>
+                        </tr>
+                    </ng-template>
+
+                    <ng-template pTemplate="body" let-product>
+                        <tr
+                            class="border-b border-slate-100 dark:border-slate-700/50 hover:bg-slate-50 dark:hover:bg-slate-700/30 transition-colors">
+                            <td class="p-4 pl-6">
+                                <div
+                                    class="w-16 h-16 rounded-lg border border-slate-200 dark:border-slate-600 bg-white p-2 flex items-center justify-center">
+                                    <img [src]="product.imageUrl || 'https://placehold.co/100?text=Sem+Foto'"
+                                        [alt]="product.productName" class="max-w-full max-h-full object-contain" />
+                                </div>
+                            </td>
+
+                            <td class="p-4">
+                                <div class="font-semibold text-slate-800 dark:text-white mb-1 line-clamp-2"
+                                    [title]="product.productName">
+                                    {{ product.productName }}
+                                </div>
+                                <a [href]="product.productUrl" target="_blank"
+                                    class="text-xs text-blue-500 hover:text-blue-600 hover:underline flex items-center gap-1">
+                                    Ver na loja <i class="pi pi-external-link text-[10px]"></i>
+                                </a>
+                            </td>
+
+                            <td class="p-4">
+                                <div class="flex flex-col">
+                                    <span class="text-emerald-600 dark:text-emerald-400 font-bold text-base">
+                                        R$ {{ product.currentPrice | number:'1.2-2' }}
+                                    </span>
+                                    <span class="text-xs text-slate-400">Meta: R$ {{ product.targetPrice | number:'1.2-2' }}</span>
+                                </div>
+                            </td>
+
+                            <td class="p-4">
+                                <p-tag [value]="product.status" [severity]="getSeverity(product.status)" [rounded]="true"
+                                    styleClass="uppercase text-[10px] font-bold"></p-tag>
+                            </td>
+
+                            <td class="p-4 text-right pr-6">
+                                <div class="flex justify-end gap-2">
+                                    <button (click)="deleteProduct(product)"
+                                        class="w-8 h-8 rounded-full flex items-center justify-center text-slate-400 hover:text-red-600 hover:bg-red-50 dark:hover:bg-red-900/20 transition-all"
+                                        title="Excluir Monitoramento">
+                                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+                                            stroke="currentColor" class="w-5 h-5">
+                                            <path stroke-linecap="round" stroke-linejoin="round"
+                                                d="m14.74 9-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 0 1-2.244 2.077H8.084a2.25 2.25 0 0 1-2.244-2.077L4.772 5.79m14.456-1.22L19.42 15.3m-14.648.16L3.92 5.79m15.346-1.066a26.095 26.095 0 0 1-5.86-1.264M3.92 5.79c-.342.052-.682.107-1.022.166m7.618-3.79c.638-.246 1.346-.43 2.067-.533m-10 10.53L1.5 5.79" />
+                                        </svg>
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                    </ng-template>
+                </p-table>
+            </div>
+
+            <p-dialog header="Novo Monitoramento" [(visible)]="displayDialog" [modal]="true"
+                [style]="{width: '100%', maxWidth: '500px'}" [draggable]="false" [resizable]="false" styleClass="p-fluid"
+                contentStyleClass="bg-white dark:bg-slate-900"
+                headerStyleClass="bg-white dark:bg-slate-900 border-b border-slate-100 dark:border-slate-700 text-slate-800 dark:text-white"
+                footerStyleClass="bg-white dark:bg-slate-900 border-t border-slate-100 dark:border-slate-700 rounded-b-lg"
+                [maskStyle]="{'background-color': 'rgba(0, 0, 0, 0.7)'}">
+
+                <div class="flex flex-col gap-6 pt-4">
+
+                    <div class="flex flex-col gap-2">
+                        <label class="text-sm font-semibold text-slate-700 dark:text-slate-300">
+                            Link do Produto
+                        </label>
+                        <div class="relative">
+                            <i class="pi pi-link absolute left-3 top-3 text-slate-400"></i>
+                            <input pInputText [(ngModel)]="newProduct.productUrl"
+                                placeholder="Cole a URL da Amazon, Mercado Livre..."
+                                class="w-full pl-10 pr-4 py-3 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-600 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none transition-all" />
+                        </div>
+                        <small class="text-slate-500 text-xs">
+                            Nós buscaremos o nome e a foto automaticamente.
+                        </small>
+                    </div>
+
+                    <div class="flex flex-col gap-2">
+                        <label class="text-sm font-semibold text-slate-700 dark:text-slate-300">
+                            Preço Alvo (R$)
+                        </label>
+                        <div class="relative">
+                            <span class="absolute left-3 top-3 text-slate-400 font-semibold">R$</span>
+                            <input pInputText type="number" [(ngModel)]="newProduct.targetPrice" placeholder="0,00"
+                                class="w-full pl-10 pr-4 py-3 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-600 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none transition-all font-bold text-slate-800 dark:text-white" />
+                        </div>
+                        <small class="text-slate-500 text-xs">
+                            Te avisaremos quando chegar neste valor.
+                        </small>
+                    </div>
+                </div>
+
+                <ng-template pTemplate="footer">
+                    <div class="flex justify-end gap-2 pt-2">
+                        <button (click)="displayDialog=false"
+                            class="px-5 py-2.5 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg transition-colors font-medium text-sm">
+                            Cancelar
+                        </button>
+                        <button (click)="saveProduct()"
+                            class="px-5 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg transition-colors font-medium text-sm shadow-lg shadow-emerald-500/20 flex items-center">
+                            <i class="pi pi-check mr-2"></i> Iniciar Monitoramento
                         </button>
                     </div>
-                </td>
-            </tr>
-        </ng-template>
-    </p-table>
-</div>
-<p-dialog header="Novo Monitoramento" [(visible)]="displayDialog" [modal]="true"
-    [style]="{width: '100%', maxWidth: '500px'}" [draggable]="false" [resizable]="false" styleClass="p-fluid"
-    contentStyleClass="bg-white dark:bg-slate-900"
-    headerStyleClass="bg-white dark:bg-slate-900 border-b border-slate-100 dark:border-slate-700 text-slate-800 dark:text-white"
-    footerStyleClass="bg-white dark:bg-slate-900 border-t border-slate-100 dark:border-slate-700 rounded-b-lg"
-    [maskStyle]="{'background-color': 'rgba(0, 0, 0, 0.7)'}">
+                </ng-template>
 
-    <div class="flex flex-col gap-6 pt-4">
+            </p-dialog>
 
-        <div class="flex flex-col gap-2">
-            <label class="text-sm font-semibold text-slate-700 dark:text-slate-300">
-                Link do Produto
-            </label>
-            <div class="relative">
-                <i class="pi pi-link absolute left-3 top-3 text-slate-400"></i>
-                <input pInputText [(ngModel)]="newProduct.productUrl"
-                    placeholder="Cole a URL da Amazon, Mercado Livre..."
-                    class="w-full pl-10 pr-4 py-3 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-600 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none transition-all" />
-            </div>
-            <small class="text-slate-500 text-xs">
-                Nós buscaremos o nome e a foto automaticamente.
-            </small>
-        </div>
-
-        <div class="flex flex-col gap-2">
-            <label class="text-sm font-semibold text-slate-700 dark:text-slate-300">
-                Preço Alvo (R$)
-            </label>
-            <div class="relative">
-                <span class="absolute left-3 top-3 text-slate-400 font-semibold">R$</span>
-                <input pInputText type="number" [(ngModel)]="newProduct.targetPrice" placeholder="0,00"
-                    class="w-full pl-10 pr-4 py-3 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-600 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none transition-all font-bold text-slate-800 dark:text-white" />
-            </div>
-            <small class="text-slate-500 text-xs">
-                Te avisaremos quando chegar neste valor.
-            </small>
-        </div>
+        </main>
     </div>
-
-    <ng-template pTemplate="footer">
-        <div class="flex justify-end gap-2 pt-2">
-            <button (click)="displayDialog=false"
-                class="px-5 py-2.5 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg transition-colors font-medium text-sm">
-                Cancelar
-            </button>
-            <button (click)="saveProduct()"
-                class="px-5 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg transition-colors font-medium text-sm shadow-lg shadow-emerald-500/20 flex items-center">
-                <i class="pi pi-check mr-2"></i> Iniciar Monitoramento
-            </button>
-        </div>
-    </ng-template>
-
-</p-dialog>
+</div>
