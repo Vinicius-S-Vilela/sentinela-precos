@@ -15,12 +15,11 @@ export class ProductService {
   private myChatId = 5906926047;
   constructor(private http: HttpClient) { }
 
-  // 1. GET: Busca lista do Backend (AlertResponseDTO[])
-  getProducts(): Observable<Product[]> {
-    return this.http.get<Product[]>(`${this.apiUrl}/my/${this.myChatId}`);
-  }
-
-  // 2. POST: Envia o CreateAlertDTO { productUrl, targetPrice, telegramChatId }
+  //1 GET: Busca lista do Backend (AlertResponseDTO[])
+  getProducts() { // Não recebe nada - O Token faz o trabalho.
+   return this.http.get<any[]>(`${this.apiUrl}/my`); 
+}
+  //2 POST: Envia o CreateAlertDTO { productUrl, targetPrice, telegramChatId }
   createProduct(product: Product): Observable<any> {
     const payload = {
       productUrl: product.productUrl,
@@ -30,7 +29,7 @@ export class ProductService {
     return this.http.post(this.apiUrl, payload);
   }
 
-  // 3.0 DELETE: Deleta um alerta pelo ID
+  //3 DELETE: Deleta um alerta pelo ID
   deleteProduct(id: number): Observable<void> {
     return this.http.delete<void>(`${this.apiUrl}/${id}`);
   }

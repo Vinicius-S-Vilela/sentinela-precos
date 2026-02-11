@@ -14,6 +14,7 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.PrePersist;
 import jakarta.persistence.Table;
+import jakarta.persistence.*;
 
 @Entity
 @Table(name = "tb_products")
@@ -23,8 +24,8 @@ public class Product {
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private Long id;
 
-	// ID externo para evitar duplicatas
-	@Column(unique = true, nullable = false)
+	// ⚠️ ATENÇÃO: Removi o "unique = true" daqui. Leia a explicação abaixo!
+	@Column(nullable = false)
 	private String externalId;
 
 	@Column(nullable = false)
@@ -43,6 +44,10 @@ public class Product {
 
 	private LocalDateTime lastCheckAt;
 
+	@ManyToOne
+	@JoinColumn(name = "user_id")
+	private User user;
+
 	public Product() {
 	}
 
@@ -53,7 +58,6 @@ public class Product {
 		this.marketPlace = marketPlace;
 	}
 
-	// Executa antes de salvar a primeira vez
 	@PrePersist
 	public void prePersist() {
 		if (this.lastCheckAt == null) {
@@ -124,4 +128,13 @@ public class Product {
 	public void setLastCheckAt(LocalDateTime lastCheckAt) {
 		this.lastCheckAt = lastCheckAt;
 	}
+
+	public User getUser() {
+		return user;
+	}
+
+	public void setUser(User user) {
+		this.user = user;
+	}
+
 }

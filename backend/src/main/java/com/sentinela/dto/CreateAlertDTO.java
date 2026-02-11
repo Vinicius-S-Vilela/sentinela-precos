@@ -15,7 +15,7 @@ public class CreateAlertDTO {
 	@DecimalMin(value = "0.01", message = "O preço deve ser maior que zero")
 	private BigDecimal targetPrice;
 
-	@NotNull(message = "O ID do chat do Telegram é obrigatório")
+	// @NotNull(message = "O ID do chat do Telegram é obrigatório") - NÃO É MAIS NECESSARIO
 	private Long telegramChatId;
 
 	public String getProductUrl() {

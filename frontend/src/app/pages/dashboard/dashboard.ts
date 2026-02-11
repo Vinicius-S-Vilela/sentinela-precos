@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectorRef } from '@angular/core'; // 👈 TROUXEMOS O ChangeDetectorRef DE VOLTA
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { HttpClientModule } from '@angular/common/http';
@@ -36,19 +36,19 @@ import { Product } from '../../models/product';
 export class DashboardComponent implements OnInit {
   
   products: Product[] = [];
-
-  // Controle do Modal
   displayDialog: boolean = false;
-
-  // Objeto temporário para o formulário
+  
   newProduct: Product = {
     productUrl: '',
     targetPrice: 0,
-    telegramChatId: 5906926047,
     status: 'ACTIVE'
   };
 
-  constructor(private productService: ProductService) {}
+  // 👇 INJETAMOS ELE DE VOLTA
+  constructor(
+    private productService: ProductService,
+    private cd: ChangeDetectorRef 
+  ) {}
 
   ngOnInit() {
     this.loadProducts();
@@ -57,9 +57,19 @@ export class DashboardComponent implements OnInit {
   loadProducts() {
     this.productService.getProducts().subscribe({
       next: (data) => {
-        this.products = data;
+        // 👇 O COMBO DA VITÓRIA:
+        // 1. setTimeout(..., 0) tira a atualização do ciclo atual (evita o erro NG0100)
+        setTimeout(() => {
+            this.products = data;
+            
+            // 2. detectChanges() força o Angular a pintar a tela AGORA (evita a tela branca)
+            this.cd.detectChanges(); 
+            
+            console.log("Produtos carregados e tela atualizada:", data);
+        }, 0);
       },
       error: (err) => {
+        if(err.status === 403) console.error('Token expirado ou inválido.');
         console.error('Erro ao buscar produtos:', err);
       }
     });
@@ -70,7 +80,6 @@ export class DashboardComponent implements OnInit {
     this.newProduct = {
       productUrl: '',
       targetPrice: 0,
-      telegramChatId: 5906926047,
       status: 'ACTIVE'
     };
   }
@@ -78,8 +87,17 @@ export class DashboardComponent implements OnInit {
   saveProduct() {
     this.productService.createProduct(this.newProduct).subscribe({
       next: (response) => {
-        console.log('Produto salvo com sucesso:', response);
-        this.displayDialog = false;
+        console.log('Produto salvo:', response);
+        
+        // 1. Muda a variável
+        this.displayDialog = false; 
+        
+        // 2. 👇 AQUI ESTÁ A CORREÇÃO:
+        // Forçamos o Angular a aplicar essa mudança (fechar modal) IMEDIATAMENTE.
+        // Isso resolve o problema de ter que clicar duas vezes.
+        this.cd.detectChanges();
+        
+        // 3. Depois recarrega a lista
         this.loadProducts();
       },
       error: (err) => {
@@ -96,11 +114,9 @@ export class DashboardComponent implements OnInit {
         this.productService.deleteProduct(product.id).subscribe({
             next: () => {
                 this.products = this.products.filter(p => p.id !== product.id);
-                console.log('Produto excluído com sucesso');
             },
             error: (err) => {
                 console.error('Erro ao excluir:', err);
-                alert('Erro ao excluir alerta.');
             }
         });
     }

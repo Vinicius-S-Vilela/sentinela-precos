@@ -1,20 +1,27 @@
 package com.sentinela.domain.repository;
 
+import java.util.List;
 import java.util.Optional;
 
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 
 import com.sentinela.domain.model.Product;
+import com.sentinela.domain.model.User;
 
 @Repository
 public interface ProductRepository extends JpaRepository<Product, Long> {
 
-	// SELECT * FROM tb_products WHERE external_id = ?
-	Optional<Product> findByExternalId(String externalId);
+    //1 Busca todos os produtos APENAS do usuário logado
+    //Usado na tela principal do Dashboard
+    List<Product> findAllByUser(User user);
 
-	// SELECT * FROM tb_products WHERE url_original = ?
-	Optional<Product> findByUrlOriginal(String urlOriginal);
+    //2 Busca por ID externo, mas só se for desse usuário
+    Optional<Product> findByExternalIdAndUser(String externalId, User user);
 
-	boolean existsByUrlOriginal(String urlOriginal);
+    //3 AJUSTADO: Mesmo ajuste para a URL
+    Optional<Product> findByUrlOriginalAndUser(String urlOriginal, User user);
+
+    //4 Verifica se já existe PARA ESSE USUÁRIO
+    boolean existsByUrlOriginalAndUser(String urlOriginal, User user);
 }

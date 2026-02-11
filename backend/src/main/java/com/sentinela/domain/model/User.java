@@ -12,10 +12,15 @@ import java.util.Objects;
 @Table(name = "users")
 @Entity(name = "users")
 public class User implements UserDetails {
+	
+	private static final long serialVersionUID = 1L;
 
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)
     private String id;
+    
+    @Column(name = "telegram_chat_id")
+    private Long telegramChatId;
 
     private String login;
     private String password;
@@ -24,10 +29,19 @@ public class User implements UserDetails {
     public User() {
     }
 
-    public User(String login, String password, String role) {
+    public User(String login, String password, String role, Long telegramChatId) {
         this.login = login;
         this.password = password;
         this.role = role;
+        this.telegramChatId = telegramChatId;
+    }
+    
+    public Long getTelegramChatId() {
+        return telegramChatId;
+    }
+
+    public void setTelegramChatId(Long telegramChatId) {
+        this.telegramChatId = telegramChatId;
     }
 
     public String getId() {
